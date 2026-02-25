@@ -8,200 +8,291 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, sans-serif;
-      background: #0f0f0f;
-      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: #0c0c0e;
+      color: #e2e2e4;
       height: 100dvh;
       display: flex;
       flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Centered column ── */
+    .shell {
+      width: 100%;
+      max-width: 680px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #1e1e21;
+      border-right: 1px solid #1e1e21;
     }
 
     /* ── Header ── */
     header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      background: #1a1a1a;
-      border-bottom: 1px solid #2a2a2a;
       gap: 0.75rem;
+      padding: 0.8rem 1.1rem;
+      background: #111114;
+      border-bottom: 1px solid #1e1e21;
+      flex-shrink: 0;
     }
 
-    header h1 {
-      font-size: 1rem;
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: #1d3461;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .header-text { flex: 1; min-width: 0; }
+    .header-title {
+      font-size: 0.95rem;
       font-weight: 600;
-      white-space: nowrap;
+      color: #f0f0f2;
+    }
+    .header-sub {
+      font-size: 0.75rem;
+      color: #52525b;
+      margin-top: 0.05rem;
     }
 
-    .code-badge {
-      font-family: monospace;
-      font-size: 1rem;
-      background: #111;
-      border: 1px solid #333;
-      border-radius: 6px;
-      padding: 0.25rem 0.6rem;
-      letter-spacing: 0.12em;
+    .code-pill {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #a1a1aa;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 7px;
+      padding: 0.3rem 0.6rem;
       cursor: pointer;
       user-select: all;
-      transition: border-color 0.15s;
+      transition: all 0.15s;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .code-badge:hover { border-color: #555; }
-    .code-badge.copied { border-color: #4f8ef7; color: #4f8ef7; }
+    .code-pill:hover { border-color: #3b82f6; color: #e2e2e4; }
+    .code-pill.copied { border-color: #22c55e; color: #22c55e; }
 
-    .members {
-      font-size: 0.8rem;
-      color: #666;
-      white-space: nowrap;
-    }
-
-    /* ── Messages ── */
+    /* ── Messages area ── */
     #messages {
       flex: 1;
       overflow-y: auto;
-      padding: 1rem;
+      padding: 1.2rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.25rem;
+      scroll-behavior: smooth;
     }
 
-    .msg {
-      max-width: 72%;
-      padding: 0.5rem 0.75rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      line-height: 1.4;
+    /* Group consecutive messages from same sender */
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-top: 0.6rem;
+    }
+    .msg-group:first-child { margin-top: 0; }
+
+    .msg-group-label {
+      font-size: 0.7rem;
+      color: #52525b;
+      padding: 0 0.2rem;
+      margin-bottom: 0.2rem;
+    }
+    .msg-group.mine .msg-group-label { text-align: right; }
+
+    .bubble {
+      max-width: 75%;
+      padding: 0.5rem 0.8rem;
+      border-radius: 14px;
+      font-size: 0.925rem;
+      line-height: 1.45;
       word-break: break-word;
     }
+    .msg-group.mine   { align-items: flex-end; }
+    .msg-group.theirs { align-items: flex-start; }
 
-    .msg.mine {
-      align-self: flex-end;
-      background: #1d3557;
-      border-bottom-right-radius: 3px;
+    .msg-group.mine .bubble {
+      background: #1e40af;
+      border-bottom-right-radius: 4px;
+      color: #dbeafe;
     }
-
-    .msg.theirs {
-      align-self: flex-start;
-      background: #1e1e1e;
-      border: 1px solid #2a2a2a;
-      border-bottom-left-radius: 3px;
+    .msg-group.theirs .bubble {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-bottom-left-radius: 4px;
     }
-
-    .msg .meta {
-      font-size: 0.72rem;
-      color: #888;
-      margin-bottom: 0.15rem;
-    }
-
-    .msg.mine .meta { text-align: right; }
+    /* Make middle bubbles in a group look continuous */
+    .msg-group.mine   .bubble:not(:last-child)  { border-bottom-right-radius: 4px; }
+    .msg-group.theirs .bubble:not(:last-child)  { border-bottom-left-radius: 4px; }
 
     .system-msg {
       align-self: center;
-      font-size: 0.78rem;
-      color: #555;
-      padding: 0.1rem 0;
+      font-size: 0.73rem;
+      color: #3f3f46;
+      padding: 0.35rem 0.7rem;
+      background: #111114;
+      border: 1px solid #1e1e21;
+      border-radius: 20px;
+      margin: 0.5rem 0;
     }
 
     /* ── Input bar ── */
     footer {
       display: flex;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
-      background: #1a1a1a;
-      border-top: 1px solid #2a2a2a;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.1rem;
+      background: #111114;
+      border-top: 1px solid #1e1e21;
+      flex-shrink: 0;
     }
 
     #input {
       flex: 1;
-      padding: 0.6rem 0.8rem;
-      background: #111;
-      border: 1px solid #333;
-      border-radius: 8px;
-      color: #e0e0e0;
-      font-size: 1rem;
+      padding: 0.65rem 0.9rem;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 22px;
+      color: #e2e2e4;
+      font-size: 0.95rem;
+      font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      resize: none;
     }
-    #input:focus { border-color: #555; }
+    #input::placeholder { color: #52525b; }
+    #input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    }
 
     #send-btn {
-      padding: 0.6rem 1.1rem;
-      background: #4f8ef7;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       border: none;
-      border-radius: 8px;
+      background: #3b82f6;
       color: #fff;
       font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
     }
-    #send-btn:hover { opacity: 0.85; }
+    #send-btn:hover   { background: #2563eb; }
+    #send-btn:active  { transform: scale(0.92); }
+    #send-btn:disabled { background: #27272a; cursor: default; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Chat Room</h1>
-    <span class="code-badge" id="code-badge" title="Click to copy room code">{{ code }}</span>
-    <span class="members" id="members">1 online</span>
-  </header>
 
-  <div id="messages">
-    {% for m in history %}
-      {% if m.nickname == nickname %}
-      <div class="msg mine">
-        <div class="meta">{{ m.time }}</div>
-        {{ m.text }}
+  <div class="shell">
+
+    <header>
+      <div class="header-icon">💬</div>
+      <div class="header-text">
+        <div class="header-title">Chat Room</div>
+        <div class="header-sub" id="members-label">1 person online</div>
       </div>
-      {% else %}
-      <div class="msg theirs">
-        <div class="meta">{{ m.nickname }} · {{ m.time }}</div>
-        {{ m.text }}
-      </div>
-      {% endif %}
-    {% endfor %}
+      <span class="code-pill" id="code-pill" title="Tap to copy room code">{{ code }}</span>
+    </header>
+
+    <div id="messages">
+      {# Render history — simple approach (no grouping for server-side history) #}
+      {% for m in history %}
+        {% if m.nickname == nickname %}
+        <div class="msg-group mine">
+          <div class="msg-group-label">{{ m.time }}</div>
+          <div class="bubble">{{ m.text }}</div>
+        </div>
+        {% else %}
+        <div class="msg-group theirs">
+          <div class="msg-group-label">{{ m.nickname }} · {{ m.time }}</div>
+          <div class="bubble">{{ m.text }}</div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <footer>
+      <input id="input" type="text" placeholder="Message…" maxlength="500" autocomplete="off" />
+      <button id="send-btn" disabled title="Send">
+        <!-- Paper plane icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </footer>
+
   </div>
-
-  <footer>
-    <input id="input" type="text" placeholder="Type a message…" maxlength="500" autocomplete="off" />
-    <button id="send-btn">Send</button>
-  </footer>
 
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script>
     const ROOM     = {{ code | tojson }};
     const NICKNAME = {{ nickname | tojson }};
 
-    const socket   = io();
-    const messages = document.getElementById("messages");
-    const input    = document.getElementById("input");
-    const members  = document.getElementById("members");
-    const codeBadge = document.getElementById("code-badge");
+    const socket      = io();
+    const messagesEl  = document.getElementById("messages");
+    const inputEl     = document.getElementById("input");
+    const sendBtn     = document.getElementById("send-btn");
+    const membersEl   = document.getElementById("members-label");
+    const codePill    = document.getElementById("code-pill");
 
     // ── Helpers ──────────────────────────────────────────────────────────────
 
     function scrollBottom() {
-      messages.scrollTop = messages.scrollHeight;
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;");
+    }
+
+    function setMemberCount(n) {
+      membersEl.textContent = n === 1 ? "1 person online" : `${n} people online`;
     }
 
     function appendMessage(nickname, text, time, mine) {
-      const div = document.createElement("div");
-      div.className = "msg " + (mine ? "mine" : "theirs");
-      const meta = mine ? time : `${nickname} · ${time}`;
-      div.innerHTML = `<div class="meta">${escHtml(meta)}</div>${escHtml(text)}`;
-      messages.appendChild(div);
+      const group = document.createElement("div");
+      group.className = "msg-group " + (mine ? "mine" : "theirs");
+
+      const label = document.createElement("div");
+      label.className = "msg-group-label";
+      label.textContent = mine ? time : `${nickname} · ${time}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      group.appendChild(label);
+      group.appendChild(bubble);
+      messagesEl.appendChild(group);
       scrollBottom();
     }
 
     function appendSystem(text) {
-      const div = document.createElement("div");
-      div.className = "system-msg";
-      div.textContent = text;
-      messages.appendChild(div);
+      const el = document.createElement("div");
+      el.className = "system-msg";
+      el.textContent = text;
+      messagesEl.appendChild(el);
       scrollBottom();
-    }
-
-    function escHtml(s) {
-      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     }
 
     // ── Socket events ─────────────────────────────────────────────────────────
@@ -212,9 +303,7 @@
 
     socket.on("system", (data) => {
       appendSystem(data.msg);
-      if (data.count != null) {
-        members.textContent = data.count + (data.count === 1 ? " online" : " online");
-      }
+      if (data.count != null) setMemberCount(data.count);
     });
 
     socket.on("message", (data) => {
@@ -224,27 +313,33 @@
     // ── Send ──────────────────────────────────────────────────────────────────
 
     function send() {
-      const text = input.value.trim();
+      const text = inputEl.value.trim();
       if (!text) return;
       socket.emit("message", { code: ROOM, nickname: NICKNAME, text });
-      input.value = "";
+      inputEl.value = "";
+      sendBtn.disabled = true;
     }
 
-    document.getElementById("send-btn").addEventListener("click", send);
-    input.addEventListener("keydown", (e) => {
+    inputEl.addEventListener("input", () => {
+      sendBtn.disabled = inputEl.value.trim().length === 0;
+    });
+
+    sendBtn.addEventListener("click", send);
+
+    inputEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
     });
 
     // ── Copy room code ────────────────────────────────────────────────────────
 
-    codeBadge.addEventListener("click", () => {
+    codePill.addEventListener("click", () => {
       navigator.clipboard.writeText(ROOM).then(() => {
-        codeBadge.classList.add("copied");
-        codeBadge.textContent = "Copied!";
+        codePill.classList.add("copied");
+        codePill.textContent = "Copied!";
         setTimeout(() => {
-          codeBadge.classList.remove("copied");
-          codeBadge.textContent = ROOM;
-        }, 1500);
+          codePill.classList.remove("copied");
+          codePill.textContent = ROOM;
+        }, 1600);
       });
     });
 
