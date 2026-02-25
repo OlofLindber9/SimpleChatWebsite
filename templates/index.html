@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Rooms</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #e0e0e0;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus { border-color: #555; }
+
+    button {
+      width: 100%;
+      padding: 0.65rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+
+    .btn-create { background: #4f8ef7; color: #fff; }
+    .btn-join   { background: #2a2a2a; color: #e0e0e0; border: 1px solid #444; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      color: #444;
+      font-size: 0.85rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #2a2a2a;
+    }
+
+    .error {
+      background: #3a1a1a;
+      border: 1px solid #6b2424;
+      color: #f87171;
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .row { display: flex; gap: 0.5rem; }
+    .row input { flex: 1; }
+    .row button { width: auto; padding: 0.6rem 1rem; }
+
+    form + form { margin-top: 0; }
+    .gap { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Chat Rooms</h1>
+    <p class="subtitle">No account needed. Just pick a name and go.</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- Create room -->
+    <p class="section-title">Create a new room</p>
+    <form action="/create" method="post">
+      <input name="nickname" placeholder="Your nickname" maxlength="32" required autocomplete="off" />
+      <div class="gap"></div>
+      <button type="submit" class="btn-create">Create Room</button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <!-- Join room -->
+    <p class="section-title">Join an existing room</p>
+    <form action="/join" method="post">
+      <input name="nickname" placeholder="Your nickname" maxlength="32" required autocomplete="off" />
+      <div class="gap"></div>
+      <div class="row">
+        <input name="code" placeholder="Room code" maxlength="6" required autocomplete="off"
+               style="text-transform:uppercase; letter-spacing:0.1em;" />
+        <button type="submit" class="btn-join">Join</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
